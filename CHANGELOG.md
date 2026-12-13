@@ -4,6 +4,12 @@ All notable changes to `@warpgogol/forge-typescript` are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.10] — 2026-12-13
+
+### Added
+
+- The six TypeScript validators now declare first-class CI metadata: non-mutating offline execution, empty write surface, CI coverage, and product-context business topology. This makes them eligible for `forge ci.validate` external verifier evidence in managed products without installing Forge in the product. Validator behavior is unchanged.
+
 ## [1.0.9] — 2026-12-11
 
 ### Fixed
