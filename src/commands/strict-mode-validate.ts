@@ -23,6 +23,15 @@ export const command: CommandModule = {
   id: "ts.strict.mode.validate",
   scope: "workspace",
   description: "TS-005: strict-mode conventions in non-test source",
+  reads: ["**/*"],
+  writes: [],
+  mutatesState: false,
+  coverage: "ci",
+  topology: {
+    controlPlane: "require-product",
+    productTargeting: "context",
+    reason: "Read-only product validation evidence; the business-root runtime re-enters the target product rather than running it as root authority.",
+  },
   async run(ctx) {
     const violations: Array<{ ruleId: string; message: string; severity: "blocking"; file?: string; line?: number }> = [];
     const scan = async (dir: string): Promise<void> => {
